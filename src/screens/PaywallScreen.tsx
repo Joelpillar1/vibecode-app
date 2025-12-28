@@ -83,9 +83,14 @@ const FEATURES = [
     desc: "Record up to 20 minutes of voice notes",
   },
   {
+    icon: "cloud-upload",
+    title: "Audio Upload",
+    desc: "Import voice memos and audio files (up to 20 min)",
+  },
+  {
     icon: "infinite",
     title: "Unlimited Brain Dumps",
-    desc: "Capture unlimited thoughts every month",
+    desc: "Capture thoughts freely",
   },
   {
     icon: "sparkles",
