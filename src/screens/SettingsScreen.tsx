@@ -208,7 +208,7 @@ export default function SettingsScreen() {
                     <Text className="text-white font-bold text-lg ml-2">Upgrade to Pro</Text>
                   </View>
                   <Text className="text-white/70 text-sm leading-5">
-                    Unlimited transforms, rewrites, 30-min recordings & more
+                    Unlimited transforms, rewrites, 20-min recordings & more
                   </Text>
                 </View>
                 <View className="w-12 h-12 rounded-full bg-white/20 items-center justify-center">
@@ -218,7 +218,7 @@ export default function SettingsScreen() {
               <View className="flex-row items-center mt-4 pt-4 border-t border-white/20">
                 <View className="flex-row items-center mr-4">
                   <Ionicons name="checkmark-circle" size={16} color="#5FAAAA" />
-                  <Text className="text-white/80 text-xs ml-1">30-min voice</Text>
+                  <Text className="text-white/80 text-xs ml-1">20-min voice</Text>
                 </View>
                 <View className="flex-row items-center mr-4">
                   <Ionicons name="checkmark-circle" size={16} color="#5FAAAA" />
