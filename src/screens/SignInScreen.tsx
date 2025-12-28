@@ -52,7 +52,7 @@ export default function SignInScreen() {
   };
 
   return (
-    <View className="flex-1 bg-[#FAFAFA]">
+    <View className="flex-1 bg-background">
       {/* Subtle gradient overlay at top */}
       <LinearGradient
         colors={["rgba(44, 95, 95, 0.03)", "transparent"]}
@@ -85,16 +85,15 @@ export default function SignInScreen() {
                 borderRadius: 14,
               }}
             >
-              {/* Waveform bars - matching the logo pattern */}
-              <View className="flex-row items-center" style={{ gap: 2 }}>
+              {/* Waveform bars - 6 bars matching the logo pattern */}
+              <View className="flex-row items-center" style={{ gap: 2.5 }}>
                 {[
-                  { height: 10, offset: 0 },
-                  { height: 18, offset: -2 },
-                  { height: 14, offset: 0 },
+                  { height: 12, offset: 0 },
+                  { height: 20, offset: -2 },
+                  { height: 16, offset: 0 },
                   { height: 24, offset: -1 },
-                  { height: 20, offset: 1 },
-                  { height: 14, offset: 0 },
-                  { height: 10, offset: 2 },
+                  { height: 18, offset: 1 },
+                  { height: 12, offset: 2 },
                 ].map((bar, index) => (
                   <View
                     key={index}
