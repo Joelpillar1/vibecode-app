@@ -111,7 +111,7 @@ export default function DailyPromptCard({ onUsePrompt, onDismiss }: DailyPromptC
 
       {/* Prompt Text */}
       <Text className="text-lg text-darkText leading-7 mb-5 font-medium">
-        &ldquo;{prompt.text}&rdquo;
+        {`"${prompt.text}"`}
       </Text>
 
       {/* Category Selector */}

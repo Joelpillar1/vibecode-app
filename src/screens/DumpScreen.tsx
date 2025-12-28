@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { View, Text, Pressable, ScrollView, FlatList, TextInput, ActivityIndicator, Dimensions, Alert } from "react-native";
+import { View, Text, Pressable, ScrollView, FlatList, TextInput, ActivityIndicator, Dimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
