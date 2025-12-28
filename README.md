@@ -97,21 +97,19 @@ Mindora is a minimalist iOS productivity and mental clarity app that helps users
 ### Screens
 
 1. **OnboardingScreen** - Welcome screen with floating thought bubble animation
-2. **HomeScreen (DumpScreen)** - Clean, minimalist feed showing past dumps with floating recording button
+2. **HomeScreen (DumpScreen)** - Clean, minimalist feed showing past dumps with floating recording button and integrated search
 3. **AIClarityScreen** - AI analysis and suggestions for each dump with voice playback and download
-4. **PastDumpsScreen** - Browse and search previous dumps with folder filtering
-5. **InsightsScreen** - View patterns and statistics
-6. **SettingsScreen** - Manage preferences, profile, languages, writing style, folders, and privacy (fully functional with collapsible sections)
+4. **InsightsScreen** - View patterns and statistics
+5. **SettingsScreen** - Manage preferences, profile, languages, writing style, folders, and privacy (fully functional with collapsible sections)
 
 ### Navigation
 
 The app uses a voice-first design with stack navigation:
-- **Home** - Feed of past dumps with floating recording button (primary screen)
-- **Past** - Browse and search history (accessible via header quick action)
+- **Home** - Feed of past dumps with floating recording button and integrated search (primary screen)
 - **Insights** - View analytics (accessible via header quick action)
 - **Settings** - Configure app (accessible via header quick action)
 
-Navigation is elegantly integrated into the home screen header with three circular quick-action buttons. The home screen features a clean, card-based feed of past dumps inspired by Steve Jobs' minimalist design principles, with a floating recording button anchored at the bottom.
+Navigation is elegantly integrated into the home screen header with circular quick-action buttons. The home screen features a clean, card-based feed of past dumps inspired by Steve Jobs' minimalist design principles, with a floating recording button anchored at the bottom and built-in search functionality.
 
 ## Tech Stack
 

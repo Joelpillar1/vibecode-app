@@ -2,11 +2,10 @@
 
 ## ✅ Completed Features
 
-### 1. Core Screens (6/6)
+### 1. Core Screens (5/5)
 - ✅ **OnboardingScreen** - Animated welcome with floating thought bubbles
-- ✅ **DumpScreen** - Text + voice input with mood picker
+- ✅ **DumpScreen** - Text + voice input with mood picker and integrated search
 - ✅ **AIClarityScreen** - AI-powered analysis and suggestions
-- ✅ **PastDumpsScreen** - Search, filter, and browse history
 - ✅ **InsightsScreen** - Weekly stats, mood trends, word cloud
 - ✅ **SettingsScreen** - Privacy, themes, notifications
 
