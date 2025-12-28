@@ -66,7 +66,8 @@ const FREE_DUMPS_PER_MONTH = 10;
 
 // Recording time limits in seconds
 export const FREE_RECORDING_LIMIT_SECONDS = 120; // 2 minutes
-export const PRO_RECORDING_LIMIT_SECONDS = 1800; // 30 minutes
+export const PRO_RECORDING_LIMIT_SECONDS = 1200; // 20 minutes
+export const MAX_AUDIO_DURATION_SECONDS = 1200; // 20 minutes - max for uploads and recordings
 
 const getCurrentMonthString = () => {
   const now = new Date();

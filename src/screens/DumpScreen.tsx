@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons";
 import { useDumpStore } from "../state/dumpStore";
-import { useSettingsStore, FREE_RECORDING_LIMIT_SECONDS, PRO_RECORDING_LIMIT_SECONDS } from "../state/settingsStore";
+import { useSettingsStore, FREE_RECORDING_LIMIT_SECONDS, PRO_RECORDING_LIMIT_SECONDS, MAX_AUDIO_DURATION_SECONDS } from "../state/settingsStore";
 import { useStreakStore, MILESTONES } from "../state/streakStore";
 import { MoodEmoji } from "../types/dump";
 import Animated, { FadeIn, FadeOut, useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing, withSpring, SlideInDown, SlideOutDown, withSequence, interpolate, cancelAnimation, runOnJS } from "react-native-reanimated";
@@ -147,6 +147,7 @@ export default function DumpScreen() {
   const [isUploading, setIsUploading] = useState(false);
   const [showPaywall, setShowPaywall] = useState(false);
   const [paywallTrigger, setPaywallTrigger] = useState<"transform" | "rewrite" | "recording" | "insights" | "general" | "dumps">("general");
+  const [showDurationError, setShowDurationError] = useState(false);
   const recordingRef = useRef<Audio.Recording | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const meteringRef = useRef<NodeJS.Timeout | null>(null);
@@ -757,6 +758,30 @@ export default function DumpScreen() {
 
       const file = result.assets[0];
       if (!file.uri) return;
+
+      // Check audio duration before processing
+      try {
+        const { sound, status } = await Audio.Sound.createAsync(
+          { uri: file.uri },
+          { shouldPlay: false }
+        );
+
+        if (status.isLoaded && status.durationMillis) {
+          const durationSeconds = status.durationMillis / 1000;
+          await sound.unloadAsync();
+
+          if (durationSeconds > MAX_AUDIO_DURATION_SECONDS) {
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+            setShowDurationError(true);
+            return;
+          }
+        }
+
+        await sound.unloadAsync();
+      } catch (durationError) {
+        console.log("Could not check duration, proceeding with upload:", durationError);
+        // If we can't check duration, proceed anyway but log it
+      }
 
       setIsUploading(true);
       setShowRecordingInterface(true);
@@ -1554,6 +1579,47 @@ export default function DumpScreen() {
           emoji={showMilestone.emoji}
           onDismiss={() => setShowMilestone(null)}
         />
+      )}
+
+      {/* Audio Duration Exceeded Modal */}
+      {showDurationError && (
+        <Pressable
+          onPress={() => setShowDurationError(false)}
+          className="absolute inset-0 bg-black/50 items-center justify-center"
+        >
+          <Animated.View
+            entering={FadeIn.duration(200)}
+            exiting={FadeOut.duration(150)}
+            className="bg-white rounded-2xl mx-8 overflow-hidden"
+            style={{ width: SCREEN_WIDTH - 64 }}
+          >
+            <Pressable onPress={(e) => e.stopPropagation()}>
+              <View className="p-6 items-center">
+                <View className="w-16 h-16 rounded-full bg-orange-50 items-center justify-center mb-4">
+                  <Ionicons name="time-outline" size={32} color="#F97316" />
+                </View>
+                <Text className="text-xl font-bold text-darkText mb-2 text-center">
+                  Audio Too Long
+                </Text>
+                <Text className="text-base text-lightText text-center">
+                  Audio files must be 20 minutes or less. Please select a shorter file or trim your audio before uploading.
+                </Text>
+              </View>
+
+              <View className="border-t border-gray-200">
+                <Pressable
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                    setShowDurationError(false);
+                  }}
+                  className="py-4 items-center"
+                >
+                  <Text className="text-base font-semibold text-primary">Got It</Text>
+                </Pressable>
+              </View>
+            </Pressable>
+          </Animated.View>
+        </Pressable>
       )}
 
       {/* Paywall */}
