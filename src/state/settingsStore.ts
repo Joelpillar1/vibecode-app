@@ -53,7 +53,7 @@ interface SettingsState {
   incrementTransformUsage: () => boolean; // returns true if allowed, false if limit reached
   incrementDumpUsage: () => boolean; // returns true if allowed, false if limit reached
   canUseTransform: () => boolean;
-  canUseRewrite: () => boolean; // Always false for free users
+  canUseRewrite: () => boolean; // Pro only - returns false for free users, true for pro
   canCreateDump: () => boolean;
   getTransformsRemaining: () => number;
   getDumpsRemaining: () => number;

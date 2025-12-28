@@ -197,7 +197,7 @@ export default function InsightsScreen() {
           ) : (
             <Text className="text-base text-darkText leading-6">
               This week, you have been actively processing your thoughts. Your most
-              common focus has been on {insights.mostCommonCategory?.toLowerCase() || "various topics"},
+              common focus has been on {insights.mostCommonCategory || "various topics"},
               showing a balanced approach to mental clarity. Keep up the great work!
             </Text>
           )}
