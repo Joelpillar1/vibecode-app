@@ -34,9 +34,16 @@ export default function RootNavigator() {
       screenOptions={{
         headerShown: false,
       }}
+      initialRouteName={showOnboarding ? "Onboarding" : showSignIn ? "SignIn" : "Home"}
     >
       {showOnboarding && <Stack.Screen name="Onboarding" component={OnboardingScreen} />}
-      {showSignIn && <Stack.Screen name="SignIn" component={SignInScreen} />}
+      <Stack.Screen
+        name="SignIn"
+        component={SignInScreen}
+        options={{
+          presentation: "modal",
+        }}
+      />
       <Stack.Screen name="Home" component={DumpScreen} />
       <Stack.Screen
         name="Insights"
