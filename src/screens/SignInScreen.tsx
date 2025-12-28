@@ -75,12 +75,28 @@ export default function SignInScreen() {
             entering={FadeIn.duration(600).delay(100)}
             className="flex-row items-center justify-center pt-16 mb-4"
           >
-            {/* Premium Logo Circle */}
+            {/* App Logo - Squircle with waveform */}
             <View
-              className="w-12 h-12 rounded-full items-center justify-center mr-3"
-              style={{ backgroundColor: "#2C5F5F" }}
+              className="w-14 h-14 items-center justify-center mr-3"
+              style={{
+                backgroundColor: "#1B5E4F",
+                borderRadius: 16,
+              }}
             >
-              <Ionicons name="mic" size={22} color="#fff" />
+              {/* Waveform bars */}
+              <View className="flex-row items-center justify-center" style={{ gap: 2.5 }}>
+                {[14, 22, 18, 28, 24, 18, 14].map((height, index) => (
+                  <View
+                    key={index}
+                    style={{
+                      width: 4,
+                      height: height,
+                      backgroundColor: "#F5F1E8",
+                      borderRadius: 2,
+                    }}
+                  />
+                ))}
+              </View>
             </View>
             <Text
               className="text-2xl font-bold text-[#1a1a2e]"
@@ -100,7 +116,7 @@ export default function SignInScreen() {
               style={{ letterSpacing: -1 }}
             >
               Turn messy{"\n"}thoughts into{"\n"}
-              <Text style={{ fontStyle: "italic", color: "#2C5F5F" }}>clarity.</Text>
+              <Text style={{ fontStyle: "italic", color: "#1B5E4F" }}>clarity.</Text>
             </Text>
           </Animated.View>
 
@@ -143,7 +159,7 @@ export default function SignInScreen() {
               onPressIn={() => setGooglePressed(true)}
               onPressOut={() => setGooglePressed(false)}
               style={{
-                backgroundColor: "#2C5F5F",
+                backgroundColor: "#1B5E4F",
                 borderRadius: 28,
                 paddingVertical: 18,
                 paddingHorizontal: 32,
@@ -152,7 +168,7 @@ export default function SignInScreen() {
                 justifyContent: "center",
                 marginBottom: 12,
                 transform: [{ scale: googlePressed ? 0.98 : 1 }],
-                shadowColor: "#2C5F5F",
+                shadowColor: "#1B5E4F",
                 shadowOffset: { width: 0, height: 8 },
                 shadowOpacity: 0.3,
                 shadowRadius: 16,
@@ -236,7 +252,7 @@ export default function SignInScreen() {
             <Pressable onPress={(e) => e.stopPropagation()}>
               <View
                 className="w-16 h-16 rounded-full items-center justify-center mb-5"
-                style={{ backgroundColor: "rgba(44, 95, 95, 0.1)" }}
+                style={{ backgroundColor: "rgba(27, 94, 79, 0.1)" }}
               >
                 <Image
                   source={{ uri: "https://www.google.com/favicon.ico" }}
@@ -255,7 +271,7 @@ export default function SignInScreen() {
                   setShowGoogleComingSoon(false);
                 }}
                 style={{
-                  backgroundColor: "#2C5F5F",
+                  backgroundColor: "#1B5E4F",
                   borderRadius: 20,
                   paddingVertical: 14,
                   paddingHorizontal: 40,
@@ -290,9 +306,9 @@ export default function SignInScreen() {
             <Pressable onPress={(e) => e.stopPropagation()}>
               <View
                 className="w-16 h-16 rounded-full items-center justify-center mb-5"
-                style={{ backgroundColor: "rgba(44, 95, 95, 0.1)" }}
+                style={{ backgroundColor: "rgba(27, 94, 79, 0.1)" }}
               >
-                <Ionicons name="mail-outline" size={28} color="#2C5F5F" />
+                <Ionicons name="mail-outline" size={28} color="#1B5E4F" />
               </View>
               <Text className="text-2xl font-bold text-[#1a1a2e] text-center mb-3">
                 Coming Soon
@@ -306,7 +322,7 @@ export default function SignInScreen() {
                   setShowEmailComingSoon(false);
                 }}
                 style={{
-                  backgroundColor: "#2C5F5F",
+                  backgroundColor: "#1B5E4F",
                   borderRadius: 20,
                   paddingVertical: 14,
                   paddingHorizontal: 40,
