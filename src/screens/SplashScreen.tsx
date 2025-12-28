@@ -102,7 +102,7 @@ export default function SplashScreen({ onAnimationComplete }: SplashScreenProps)
             style={{
               width: 100,
               height: 100,
-              borderRadius: 28,
+              borderRadius: 24,
               backgroundColor: "#F5F1E8",
               justifyContent: "center",
               alignItems: "center",
@@ -113,7 +113,28 @@ export default function SplashScreen({ onAnimationComplete }: SplashScreenProps)
               elevation: 8,
             }}
           >
-            <Ionicons name="flash" size={50} color="#2C5F5F" />
+            {/* 6-bar waveform logo */}
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+              {[
+                { height: 18, offset: 0 },
+                { height: 30, offset: -3 },
+                { height: 24, offset: 0 },
+                { height: 36, offset: -2 },
+                { height: 28, offset: 2 },
+                { height: 18, offset: 3 },
+              ].map((bar, index) => (
+                <View
+                  key={index}
+                  style={{
+                    width: 6,
+                    height: bar.height,
+                    backgroundColor: "#2C5F5F",
+                    borderRadius: 3,
+                    marginTop: bar.offset,
+                  }}
+                />
+              ))}
+            </View>
           </View>
         </Animated.View>
 

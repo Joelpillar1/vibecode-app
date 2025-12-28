@@ -1039,16 +1039,24 @@ export default function DumpScreen() {
               elevation: 8,
             }}
           >
-            {/* Waveform icon */}
-            <View className="flex-row items-center justify-center" style={{ gap: 3 }}>
-              {[12, 20, 16, 24, 14, 22, 18].map((height, index) => (
+            {/* 6-bar waveform icon */}
+            <View className="flex-row items-center justify-center" style={{ gap: 2.5 }}>
+              {[
+                { height: 12, offset: 0 },
+                { height: 20, offset: -2 },
+                { height: 16, offset: 0 },
+                { height: 24, offset: -1 },
+                { height: 18, offset: 1 },
+                { height: 12, offset: 2 },
+              ].map((bar, index) => (
                 <View
                   key={index}
                   style={{
                     width: 4,
-                    height: height,
+                    height: bar.height,
                     backgroundColor: "white",
                     borderRadius: 2,
+                    marginTop: bar.offset,
                   }}
                 />
               ))}
