@@ -97,10 +97,18 @@ Mindora is a minimalist iOS productivity and mental clarity app that helps users
 ### Screens
 
 1. **OnboardingScreen** - Welcome screen with floating thought bubble animation
-2. **HomeScreen (DumpScreen)** - Clean, minimalist feed showing past dumps with floating recording button and integrated search
-3. **AIClarityScreen** - AI analysis and suggestions for each dump with voice playback and download
-4. **InsightsScreen** - View patterns and statistics
-5. **SettingsScreen** - Manage preferences, profile, languages, writing style, folders, and privacy (fully functional with collapsible sections)
+2. **SignInScreen** - Authentication with Google sign-in and email OTP (coming soon)
+3. **HomeScreen (DumpScreen)** - Clean, minimalist feed showing past dumps with floating recording button and integrated search
+4. **AIClarityScreen** - AI analysis and suggestions for each dump with voice playback and download
+5. **InsightsScreen** - View patterns and statistics
+6. **SettingsScreen** - Manage preferences, profile, account, languages, writing style, folders, and privacy
+
+### Authentication Flow
+
+- **New users**: Onboarding -> Sign In -> Fresh Home (no dumps)
+- **Existing users**: Can sign in anytime from Settings to sync across devices
+- **Sign-in options**: Google (functional), Email OTP (coming soon)
+- **Skip option**: Users can skip sign-in and use the app locally
 
 ### Navigation
 

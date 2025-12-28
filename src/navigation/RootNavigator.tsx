@@ -1,14 +1,17 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import OnboardingScreen from "../screens/OnboardingScreen";
+import SignInScreen from "../screens/SignInScreen";
 import DumpScreen from "../screens/DumpScreen";
 import InsightsScreen from "../screens/InsightsScreen";
 import SettingsScreen from "../screens/SettingsScreen";
 import ClarityScreen from "../screens/ClarityScreen";
 import { useDumpStore } from "../state/dumpStore";
+import { useSettingsStore } from "../state/settingsStore";
 
 export type RootStackParamList = {
   Onboarding: undefined;
+  SignIn: undefined;
   Home: undefined;
   Insights: undefined;
   Settings: undefined;
@@ -19,6 +22,12 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function RootNavigator() {
   const hasSeenOnboarding = useDumpStore((s) => s.hasSeenOnboarding);
+  const isSignedIn = useSettingsStore((s) => s.isSignedIn);
+
+  // New users: Onboarding -> SignIn -> Home
+  // Existing users who haven't signed in: Can sign in from Settings
+  const showOnboarding = !hasSeenOnboarding;
+  const showSignIn = hasSeenOnboarding && !isSignedIn;
 
   return (
     <Stack.Navigator
@@ -26,7 +35,8 @@ export default function RootNavigator() {
         headerShown: false,
       }}
     >
-      {!hasSeenOnboarding && <Stack.Screen name="Onboarding" component={OnboardingScreen} />}
+      {showOnboarding && <Stack.Screen name="Onboarding" component={OnboardingScreen} />}
+      {showSignIn && <Stack.Screen name="SignIn" component={SignInScreen} />}
       <Stack.Screen name="Home" component={DumpScreen} />
       <Stack.Screen
         name="Insights"

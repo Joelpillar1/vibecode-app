@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, TextInput, Switch, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, Pressable, TextInput, Switch, ActivityIndicator, Image } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useSettingsStore } from "../state/settingsStore";
@@ -80,6 +80,9 @@ export default function SettingsScreen() {
   const writingStyle = useSettingsStore((s) => s.writingStyle);
   const rewriteLevel = useSettingsStore((s) => s.rewriteLevel);
   const folders = useSettingsStore((s) => s.folders);
+  const isSignedIn = useSettingsStore((s) => s.isSignedIn);
+  const authUser = useSettingsStore((s) => s.authUser);
+  const signOut = useSettingsStore((s) => s.signOut);
 
   const logout = useDumpStore((s) => s.logout);
   const dumps = useDumpStore((s) => s.dumps);
@@ -343,6 +346,72 @@ export default function SettingsScreen() {
               <Text className="text-red-500 text-sm text-center font-medium">Cancel Subscription</Text>
             </Pressable>
           </View>
+        )}
+
+        {/* Account Section */}
+        {isSignedIn ? (
+          <View className="mb-6">
+            <View className="bg-card rounded-2xl p-4 border border-gray-200">
+              <View className="flex-row items-center">
+                {authUser?.photoUrl ? (
+                  <View className="w-12 h-12 rounded-full overflow-hidden bg-gray-200">
+                    <Image
+                      source={{ uri: authUser.photoUrl }}
+                      style={{ width: 48, height: 48 }}
+                    />
+                  </View>
+                ) : (
+                  <View className="w-12 h-12 rounded-full bg-primary items-center justify-center">
+                    <Text className="text-white text-lg font-bold">
+                      {(authUser?.name || userName || "U").charAt(0).toUpperCase()}
+                    </Text>
+                  </View>
+                )}
+                <View className="ml-3 flex-1">
+                  <Text className="text-base font-semibold text-darkText">
+                    {authUser?.name || userName || "User"}
+                  </Text>
+                  <Text className="text-sm text-lightText">
+                    {authUser?.email || userEmail || "No email"}
+                  </Text>
+                </View>
+                <View className="flex-row items-center">
+                  <Ionicons name="logo-google" size={16} color="#6B6B6B" />
+                  <Text className="text-xs text-lightText ml-1">Connected</Text>
+                </View>
+              </View>
+              <Pressable
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+                  signOut();
+                }}
+                className="mt-4 pt-4 border-t border-gray-200"
+              >
+                <Text className="text-red-500 text-sm text-center font-medium">Sign Out</Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : (
+          <Pressable
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+              navigation.navigate("SignIn");
+            }}
+            className="mb-6"
+          >
+            <View className="bg-card rounded-2xl p-4 border border-gray-200 flex-row items-center justify-between">
+              <View className="flex-row items-center">
+                <View className="w-12 h-12 rounded-full bg-primary/10 items-center justify-center">
+                  <Ionicons name="person-outline" size={24} color="#2C5F5F" />
+                </View>
+                <View className="ml-3">
+                  <Text className="text-base font-semibold text-darkText">Sign In</Text>
+                  <Text className="text-sm text-lightText">Sync across devices</Text>
+                </View>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color="#6B6B6B" />
+            </View>
+          </Pressable>
         )}
 
         {/* Profile Section */}

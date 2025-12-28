@@ -12,6 +12,7 @@ interface DumpState {
   updateDump: (id: string, updates: Partial<Dump>) => void;
   deleteDump: (id: string) => void;
   deleteDumps: (ids: string[]) => void;
+  clearAllDumps: () => void;
   updateDumpsFolder: (ids: string[], folderId: string | undefined) => void;
   getDumpById: (id: string) => Dump | undefined;
   searchDumps: (query: string) => Dump[];
@@ -98,6 +99,10 @@ export const useDumpStore = create<DumpState>()(
         set((state) => ({
           dumps: state.dumps.filter((dump) => !ids.includes(dump.id)),
         }));
+      },
+
+      clearAllDumps: () => {
+        set({ dumps: [] });
       },
 
       updateDumpsFolder: (ids, folderId) => {

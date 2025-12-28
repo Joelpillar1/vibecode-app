@@ -77,3 +77,13 @@ export interface Folder {
   color: string;
   createdAt: number;
 }
+
+export type AuthProvider = "google" | "email" | "none";
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  photoUrl?: string;
+  provider: AuthProvider;
+}

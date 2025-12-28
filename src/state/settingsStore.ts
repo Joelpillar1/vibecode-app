@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ThemeMode, NotificationTime, UserTier, WritingStyle, RewriteLevel, Language, Folder } from "../types/dump";
+import { ThemeMode, NotificationTime, UserTier, WritingStyle, RewriteLevel, Language, Folder, AuthUser } from "../types/dump";
 
 interface UsageLimits {
   transformsUsedThisMonth: number;
@@ -16,6 +16,10 @@ interface SettingsState {
   theme: ThemeMode;
   notificationTime: NotificationTime;
   userTier: UserTier;
+
+  // Auth state
+  isSignedIn: boolean;
+  authUser: AuthUser | null;
 
   // New AI & Language settings
   inputLanguage: Language;
@@ -48,6 +52,10 @@ interface SettingsState {
   addFolder: (name: string, color: string) => string;
   deleteFolder: (id: string) => void;
   updateFolder: (id: string, updates: Partial<Folder>) => void;
+
+  // Auth methods
+  signIn: (user: AuthUser) => void;
+  signOut: () => void;
 
   // Usage tracking methods
   incrementTransformUsage: () => boolean; // returns true if allowed, false if limit reached
@@ -84,6 +92,10 @@ export const useSettingsStore = create<SettingsState>()(
       notificationTime: "off",
       userTier: "free",
 
+      // Auth defaults
+      isSignedIn: false,
+      authUser: null,
+
       // New defaults
       inputLanguage: "en",
       outputLanguage: "en",
@@ -111,6 +123,19 @@ export const useSettingsStore = create<SettingsState>()(
       setRewriteLevel: (level) => set({ rewriteLevel: level }),
       setUserName: (name) => set({ userName: name }),
       setUserEmail: (email) => set({ userEmail: email }),
+
+      // Auth methods
+      signIn: (user) => set({
+        isSignedIn: true,
+        authUser: user,
+        userName: user.name,
+        userEmail: user.email,
+      }),
+
+      signOut: () => set({
+        isSignedIn: false,
+        authUser: null,
+      }),
 
       addFolder: (name, color) => {
         const id = `folder_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
