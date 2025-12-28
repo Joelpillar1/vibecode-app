@@ -177,7 +177,7 @@ export default function DumpScreen() {
   // Filter dumps based on search
   const displayedDumps = searchQuery ? searchDumps(searchQuery) : dumps;
 
-  // Recording limits: 2 mins for free, 30 mins for pro
+  // Recording limits: 2 mins for free, 20 mins for pro
   const MAX_RECORDING_TIME = userTier === "pro" ? PRO_RECORDING_LIMIT_SECONDS : FREE_RECORDING_LIMIT_SECONDS;
 
   // Recording animation

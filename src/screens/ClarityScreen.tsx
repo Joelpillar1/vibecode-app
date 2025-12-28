@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { View, Text, ScrollView, Pressable, ActivityIndicator, TextInput, Keyboard, Dimensions } from "react-native";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import { useDumpStore } from "../state/dumpStore";
-import { useSettingsStore } from "../state/settingsStore";
+import { useSettingsStore, FREE_RECORDING_LIMIT_SECONDS, PRO_RECORDING_LIMIT_SECONDS } from "../state/settingsStore";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, { FadeIn, FadeInDown, FadeInUp, FadeInRight, useSharedValue, useAnimatedStyle, withRepeat, withTiming, withSpring, withDelay, Easing, interpolate, SlideInRight } from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
@@ -116,8 +116,8 @@ export default function ClarityScreen() {
   const incrementTransformUsage = useSettingsStore((s) => s.incrementTransformUsage);
   const getTransformsRemaining = useSettingsStore((s) => s.getTransformsRemaining);
 
-  // Recording time limits: 2 min free, 30 min pro
-  const maxRecordingTime = userTier === "pro" ? 1800 : 120;
+  // Recording time limits: 2 min free, 20 min pro
+  const maxRecordingTime = userTier === "pro" ? PRO_RECORDING_LIMIT_SECONDS : FREE_RECORDING_LIMIT_SECONDS;
 
   // Animations
   const pulseScale = useSharedValue(1);
