@@ -78,19 +78,14 @@ const WaveformVisualization = () => {
 
 const FEATURES = [
   {
+    icon: "mic",
+    title: "Longer Recording",
+    desc: "Record up to 20 minutes of voice notes",
+  },
+  {
     icon: "infinite",
     title: "Unlimited Brain Dumps",
     desc: "Capture unlimited thoughts every month",
-  },
-  {
-    icon: "mic",
-    title: "30-Minute Voice Notes",
-    desc: "Record longer thoughts without interruption",
-  },
-  {
-    icon: "cloud-upload",
-    title: "Audio Upload",
-    desc: "Import voice memos and audio files",
   },
   {
     icon: "sparkles",
@@ -119,8 +114,8 @@ const TRIGGER_MESSAGES: Record<string, { title: string; subtitle: string }> = {
     subtitle: "Let AI refine your writing in any style you choose",
   },
   recording: {
-    title: "Unlock Audio Upload",
-    subtitle: "Upload audio files and record up to 30 minutes",
+    title: "Unlock Longer Recording",
+    subtitle: "Record up to 20 minutes of voice notes",
   },
   insights: {
     title: "Unlock Deep Insights",
