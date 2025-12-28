@@ -75,9 +75,9 @@ Mindora is a minimalist iOS productivity and mental clarity app that helps users
 - **Pricing**: $9.99/month or $79.99/year (33% savings)
 
 ### 🔐 Privacy & Security
-- Face ID lock (optional)
+- Face ID lock (coming soon)
 - Local-first data storage
-- Optional iCloud backup for sync across devices
+- iCloud backup (coming soon)
 - All data stays private and secure
 
 ### ⚙️ Customization
@@ -88,7 +88,7 @@ Mindora is a minimalist iOS productivity and mental clarity app that helps users
 - **Folders**: Create custom folders with 12 color options to organize your dumps
 - **Themes**: Light, Dark, and Calm modes
 - **Notifications**: Daily reminders (morning/night/off)
-- **Export**: Download dumps and voice recordings
+- **Export**: Download all thoughts as a formatted text file via share sheet
 - **User Tiers**: Free (2 min recording, 10 dumps/month, 3 transforms/month) / Pro (30 min recording, unlimited) - displayed as badge in UI
 - **Logout**: Reset app to onboarding screen
 
@@ -281,8 +281,9 @@ The app is built with:
 - Folder system allows organizing dumps with visual color coding (12 colors available)
 - Profile information (name, email, tier) displays in Settings and as personalized greeting on Dump screen
 - Notifications require user permission
-- Face ID requires device support
-- Data is stored locally and optionally synced via iCloud
+- Face ID and iCloud backup are planned features (coming soon)
+- Data is stored locally with export functionality available
+- Export creates a formatted text file with all thoughts, AI summaries, and metadata
 
 ---
 

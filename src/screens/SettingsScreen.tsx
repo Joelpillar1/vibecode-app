@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, Pressable, TextInput, Switch } from "react-native";
+import { View, Text, ScrollView, Pressable, TextInput, Switch, ActivityIndicator } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useSettingsStore } from "../state/settingsStore";
@@ -7,6 +7,8 @@ import { useDumpStore } from "../state/dumpStore";
 import { useStreakStore } from "../state/streakStore";
 import Animated, { FadeIn } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
+import * as FileSystem from "expo-file-system";
+import * as Sharing from "expo-sharing";
 import type { WritingStyle, RewriteLevel, Language } from "../types/dump";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
@@ -14,6 +16,7 @@ import type { RootStackParamList } from "../navigation/RootNavigator";
 import notificationService from "../services/notificationService";
 import PaywallScreen from "./PaywallScreen";
 import { LinearGradient } from "expo-linear-gradient";
+import { format } from "date-fns";
 
 const LANGUAGES = [
   { code: "en" as Language, name: "English" },
@@ -64,6 +67,8 @@ export default function SettingsScreen() {
   const [newFolderName, setNewFolderName] = useState("");
   const [selectedColor, setSelectedColor] = useState(FOLDER_COLORS[0]);
   const [showPaywall, setShowPaywall] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [showExportSuccess, setShowExportSuccess] = useState(false);
 
   const faceIdEnabled = useSettingsStore((s) => s.faceIdEnabled);
   const iCloudBackupEnabled = useSettingsStore((s) => s.iCloudBackupEnabled);
@@ -77,6 +82,7 @@ export default function SettingsScreen() {
   const folders = useSettingsStore((s) => s.folders);
 
   const logout = useDumpStore((s) => s.logout);
+  const dumps = useDumpStore((s) => s.dumps);
   const setUserTier = useSettingsStore((s) => s.setUserTier);
 
   const setFaceIdEnabled = useSettingsStore((s) => s.setFaceIdEnabled);
@@ -174,6 +180,86 @@ export default function SettingsScreen() {
 
   const getCurrentLanguageName = (code: Language) => {
     return LANGUAGES.find((l) => l.code === code)?.name || "English";
+  };
+
+  const handleExportDumps = async () => {
+    if (dumps.length === 0) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      return;
+    }
+
+    setIsExporting(true);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+
+    try {
+      // Check if sharing is available
+      const isAvailable = await Sharing.isAvailableAsync();
+      if (!isAvailable) {
+        setIsExporting(false);
+        return;
+      }
+
+      // Create export content
+      const exportData = dumps.map((dump) => {
+        const folder = folders.find((f) => f.id === dump.folderId);
+        return {
+          heading: dump.heading || "Untitled",
+          text: dump.text,
+          mood: dump.mood || "-",
+          category: dump.category || "-",
+          folder: folder?.name || "-",
+          date: format(new Date(dump.createdAt), "MMM d, yyyy h:mm a"),
+          aiSummary: dump.aiSummary || "-",
+          aiSuggestion: dump.aiSuggestion || "-",
+        };
+      });
+
+      // Create formatted text content
+      let textContent = "# Mindora Export\n";
+      textContent += `# Exported on ${format(new Date(), "MMMM d, yyyy")}\n`;
+      textContent += `# Total thoughts: ${dumps.length}\n\n`;
+      textContent += "---\n\n";
+
+      exportData.forEach((dump, index) => {
+        textContent += `## ${index + 1}. ${dump.heading}\n\n`;
+        textContent += `**Date:** ${dump.date}\n`;
+        textContent += `**Mood:** ${dump.mood}\n`;
+        textContent += `**Category:** ${dump.category}\n`;
+        textContent += `**Folder:** ${dump.folder}\n\n`;
+        textContent += `### Content\n${dump.text}\n\n`;
+        if (dump.aiSummary !== "-") {
+          textContent += `### AI Summary\n${dump.aiSummary}\n\n`;
+        }
+        if (dump.aiSuggestion !== "-") {
+          textContent += `### AI Suggestion\n${dump.aiSuggestion}\n\n`;
+        }
+        textContent += "---\n\n";
+      });
+
+      // Write to file
+      const fileName = `mindora_export_${format(new Date(), "yyyy-MM-dd")}.txt`;
+      const filePath = `${FileSystem.cacheDirectory}${fileName}`;
+
+      await FileSystem.writeAsStringAsync(filePath, textContent, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
+
+      // Share the file
+      await Sharing.shareAsync(filePath, {
+        mimeType: "text/plain",
+        dialogTitle: "Export Mindora Thoughts",
+        UTI: "public.plain-text",
+      });
+
+      setShowExportSuccess(true);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      setTimeout(() => setShowExportSuccess(false), 2000);
+    } catch (error) {
+      console.error("Export error:", error);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
@@ -650,35 +736,70 @@ export default function SettingsScreen() {
         <View className="mb-6">
           <Text className="text-xl font-bold text-darkText mb-4">Privacy & Security</Text>
 
-          <View className="bg-card rounded-2xl p-4 mb-2 border border-gray-200">
+          {/* Face ID - Coming Soon */}
+          <View className="bg-card rounded-2xl p-4 mb-2 border border-gray-200 opacity-60">
             <View className="flex-row items-center justify-between">
               <View className="flex-row items-center flex-1">
                 <Ionicons name="finger-print-outline" size={22} color="#2C5F5F" />
-                <Text className="text-base text-darkText ml-3">Face ID Lock</Text>
+                <View className="ml-3">
+                  <Text className="text-base text-darkText">Face ID Lock</Text>
+                  <Text className="text-xs text-lightText">Coming soon</Text>
+                </View>
               </View>
-              <Switch
-                value={faceIdEnabled}
-                onValueChange={(val) => handleToggle(val, setFaceIdEnabled)}
-                trackColor={{ false: "#D1D5DB", true: "#2C5F5F" }}
-                thumbColor="white"
-              />
+              <View className="bg-gray-200 px-2 py-1 rounded-full">
+                <Text className="text-xs text-lightText font-medium">SOON</Text>
+              </View>
             </View>
           </View>
 
-          <View className="bg-card rounded-2xl p-4 border border-gray-200">
+          {/* iCloud Backup - Coming Soon */}
+          <View className="bg-card rounded-2xl p-4 border border-gray-200 opacity-60">
             <View className="flex-row items-center justify-between">
               <View className="flex-row items-center flex-1">
                 <Ionicons name="cloud-outline" size={22} color="#2C5F5F" />
-                <Text className="text-base text-darkText ml-3">iCloud Backup</Text>
+                <View className="ml-3">
+                  <Text className="text-base text-darkText">iCloud Backup</Text>
+                  <Text className="text-xs text-lightText">Coming soon</Text>
+                </View>
               </View>
-              <Switch
-                value={iCloudBackupEnabled}
-                onValueChange={(val) => handleToggle(val, setICloudBackupEnabled)}
-                trackColor={{ false: "#D1D5DB", true: "#2C5F5F" }}
-                thumbColor="white"
-              />
+              <View className="bg-gray-200 px-2 py-1 rounded-full">
+                <Text className="text-xs text-lightText font-medium">SOON</Text>
+              </View>
             </View>
           </View>
+        </View>
+
+        {/* Data & Export */}
+        <View className="mb-6">
+          <Text className="text-xl font-bold text-darkText mb-4">Data</Text>
+
+          {/* Export Dumps */}
+          <Pressable
+            onPress={handleExportDumps}
+            disabled={isExporting || dumps.length === 0}
+            className={`bg-card rounded-2xl p-4 border border-gray-200 ${dumps.length === 0 ? "opacity-50" : ""}`}
+          >
+            <View className="flex-row items-center justify-between">
+              <View className="flex-row items-center flex-1">
+                <Ionicons name="download-outline" size={22} color="#2C5F5F" />
+                <View className="ml-3">
+                  <Text className="text-base text-darkText">Export Thoughts</Text>
+                  <Text className="text-xs text-lightText">
+                    {dumps.length === 0
+                      ? "No thoughts to export"
+                      : `Download ${dumps.length} thought${dumps.length === 1 ? "" : "s"} as text file`}
+                  </Text>
+                </View>
+              </View>
+              {isExporting ? (
+                <ActivityIndicator size="small" color="#2C5F5F" />
+              ) : showExportSuccess ? (
+                <Ionicons name="checkmark-circle" size={22} color="#22C55E" />
+              ) : (
+                <Ionicons name="chevron-forward" size={20} color="#6B6B6B" />
+              )}
+            </View>
+          </Pressable>
         </View>
 
         {/* Logout Button */}
