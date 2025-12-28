@@ -89,8 +89,8 @@ const FEATURES = [
   },
   {
     icon: "infinite",
-    title: "Unlimited Brain Dumps",
-    desc: "Capture thoughts freely",
+    title: "Capture Thoughts Freely",
+    desc: "Voice whenever inspiration hits",
   },
   {
     icon: "sparkles",
