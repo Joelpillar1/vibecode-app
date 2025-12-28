@@ -168,7 +168,7 @@ export default function SettingsScreen() {
     logout();
     navigation.reset({
       index: 0,
-      routes: [{ name: "Onboarding" }],
+      routes: [{ name: "Home" }],
     });
   };
 
